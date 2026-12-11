@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    container_name: dnd-dj
+    env_file: .env
+    volumes:
+      # La música vive fuera de la imagen: se agregan carpetas sin reconstruir.
+      - ./musicas:/app/musicas:ro
+    restart: unless-stopped
+    init: true
+    stop_signal: SIGINT
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"

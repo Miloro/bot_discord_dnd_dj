@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.env
+# La música no se sube al repo (peso y derechos de autor), solo las carpetas
+musicas/**
+!musicas/*/
+!musicas/*/.gitkeep
